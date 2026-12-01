@@ -205,7 +205,7 @@ ksample = KSampler(model=checkpoint.model, positive=controlled, ...)</code></pre
         <p>关键区别：LoRA 修改的是 <strong>model</strong> 本身（注入到 U-Net 权重中），而 ControlNet 修改的是 <strong>conditioning</strong>（向 text embeddings 中注入空间控制信号）。这意味着 ControlNet 不影响模型权重，而是"教"模型在特定空间位置上遵循控制信号。多 ControlNet 叠加只需要串联多个 ControlNetApply 节点。</p>
 
         <div class="warning">
-            <strong>⚠️ 踩坑实录：</strong>我曾经接到一个用户反馈，说他的 ControlNet 工作流"完全不起作用"——不管怎么调 strength，生成结果都和没加 ControlNet 一样。我远程看了他的工作流截图，发现他把 ControlNetApply 节点的输出连到了 KSampler 的 <strong>negative</strong> 输入口，而不是 <strong>positive</strong>。这意味着 ControlNet 的空间引导信号被当作了"不要生成的内容"——CFG 中的负向条件。这是 ComfyUI 新手最常见的错误之一：<strong>control signal 必须连接到 positive conditioning，因为你要告诉模型"生成什么"而不是"不生成什么"</strong>。
+            <strong>⚠️ 一个常见误区（教学示意）：</strong>设想你搭了一个 ControlNet 工作流，却觉得它“完全不起作用”——不管怎么调 strength，生成结果都和没加 ControlNet 一样。先检查连线：若把 <strong>ControlNetApply</strong> 节点的输出接到了 <strong>KSampler</strong> 的 <strong>negative</strong> 输入口而不是 <strong>positive</strong>，那么 ControlNet 的空间引导信号就被当成了 CFG 里的负向条件，也就是“不要生成的内容”。<strong>control signal 必须接到 positive conditioning，因为你要告诉模型“生成什么”而不是“不生成什么”</strong>。
         </div>
 
         <h2>24.4 工作流设计最佳实践</h2>
