@@ -188,7 +188,7 @@ def dpo_loss(
     # DPO 目标：最大化胜出概率
     return -log_p_win.mean()</code></pre>
 
-        <p>DPO 在扩散模型上的应用效果令人印象深刻。Wallace et al., <em>Diffusion-DPO for Precise Text-to-Image Generation</em>（arXiv:2311.16839）在 Stable Diffusion XL 上应用 DPO 后报告了人类偏好胜率的明显提升；具体胜率数字与评测设置请以该论文正文为准，本章不在仓内重算。到 2026 年，DPO 已经成为扩散模型质量调优的常见组件，许多发布的主流模型都会包含 DPO 对齐的版本。</p>
+        <p>DPO 在扩散模型上的应用效果令人印象深刻。Wallace et al., <em>Diffusion Model Alignment Using Direct Preference Optimization</em>（Diffusion-DPO，arXiv:2311.12908）在 Stable Diffusion XL 上应用 DPO 后报告了人类偏好胜率的提升；具体胜率数字与评测设置请以该论文正文为准，引自该论文，未在本仓重算。到 2026 年，DPO 已经成为扩散模型质量调优的常见组件，许多发布的主流模型都会包含 DPO 对齐的版本。</p>
 
         <h2>18.4 A/B 评测方法论</h2>
 
